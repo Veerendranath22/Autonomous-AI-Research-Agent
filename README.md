@@ -1,43 +1,65 @@
 # Autonomous AI Research Agent
 
-An autonomous multi-agent research system that plans a question, gathers information, validates sources, checks contradictions, and synthesizes a final answer.
+An autonomous multi-agent research prototype that plans a question, gathers web evidence, validates sources, checks contradictions, and synthesizes a structured answer with a confidence score.
 
 ## What it demonstrates
 
 - Multi-agent task decomposition
-- Source validation and credibility scoring
-- Contradiction detection through a Devil's Advocate agent
-- Synthesis with a confidence value
-- Research traces and stress-testing documentation
+- Web research through Tavily
+- Source validation and contradiction review
+- LLM-based synthesis through Groq
+- Research traces and confidence scoring
+- Optional Streamlit interface
 
 ## Agent flow
 
-1. Director breaks the main question into sub-questions.
-2. Researcher gathers findings from available sources.
+1. Director breaks the question into sub-questions.
+2. Researcher gathers evidence from Tavily.
 3. Validator evaluates source credibility.
-4. Devil's Advocate looks for contradictions and weak assumptions.
-5. Synthesizer combines validated findings into a final response.
+4. Devil's Advocate reviews contradictions and assumptions.
+5. Synthesizer creates the final structured answer.
 
 ## Repository structure
 
-- agents/ - agent implementations
-- core/ - graph and shared state
-- docs/ - architecture and stress-testing notes
-- prompts/ - prompt templates
-- main.py - example entry point
-- logs/ - runtime trace location
+- `agents/` — agent implementations
+- `core/` — graph, shared state and in-memory retrieval
+- `docs/` — architecture and testing notes
+- `prompts/` — prompt templates
+- `ui/` — optional Streamlit interface
+- `main.py` — command-line entry point
 
-## Configuration
+## Run locally
 
-Create a local .env file for any required credentials. Never commit real credentials. Use .env.example as the template.
+```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-## Running locally
+Create a local `.env` file:
 
-1. Create and activate a Python virtual environment.
-2. Install the dependencies listed in requirements.txt.
-3. Add local environment variables to .env.
-4. Run: python main.py
+```env
+TAVILY_API_KEY=your_tavily_key
+GROQ_API_KEY=your_groq_key
+```
 
-## Security note
+Run a research question:
 
-This repository is intended for research and learning. Review tool permissions, validate external sources, and keep credentials outside version control.
+```bash
+python main.py "Is AI replacing jobs or creating new ones?"
+```
+
+Run the optional interface:
+
+```bash
+streamlit run ui/app.py
+```
+
+## Current scope
+
+This is a learning-focused prototype. Retrieval is currently in-memory, external API keys are required for web research and synthesis, and the project should be tested in a fresh environment before being described as production-ready.
+
+## Security
+
+Never commit `.env`, API keys, databases or runtime logs. The repository ignore rules are configured for these local artifacts.
